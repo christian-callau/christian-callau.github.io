@@ -2,6 +2,7 @@
 import { circle, cube, cuboid, frame, line, loop, middle, move, range, signs, turns } from './wireframe.js';
 import { flying } from './launch/rocket.js';
 import { ruler } from './length/shapes.js';
+import { mandelbrot } from './mandelbrot/shape.js';
 import { pendulum } from './time/shapes.js';
 
 const { PI, sin, cos, abs, floor, min, max, hypot, random } = Math;
@@ -38,25 +39,6 @@ const life = () => {
       return cells.flatMap((c) => cuboid([(c[0] - x) * 0.6, 0, (c[1] - y) * 0.6], [0.5, 0.16, 0.5]));
     },
   };
-};
-
-const mandelbrot = () => {
-  const bulb = (x, y, r, n) => circle(n, r, (a, b) => [x + a, y + b, 0]);
-  const heart = loop(
-    range(44)
-      .map((i) => (i / 44) * 2 * PI)
-      .map((t) => [cos(t) / 2 - cos(2 * t) / 4, sin(t) / 2 - sin(2 * t) / 4, 0]),
-  );
-  const pairs = signs.flatMap((s) => [...bulb(-0.125, s * 0.744, 0.094, 10), ...bulb(0.281, s * 0.531, 0.044, 7)]);
-  const set = [
-    ...heart,
-    ...bulb(-1, 0, 0.25, 18),
-    ...pairs,
-    ...bulb(-1.309, 0, 0.059, 8),
-    line([-1.368, 0, 0], [-1.85, 0, 0]),
-  ];
-  const lines = move(set, ([x, y]) => [(x + 0.72) * 0.95, y * 0.95, 0]).map(([a, b]) => line(a, b, 1.3));
-  return { pose: 'face', lines: () => lines };
 };
 
 const maze = () => {

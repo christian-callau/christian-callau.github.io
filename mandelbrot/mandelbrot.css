@@ -1,0 +1,8 @@
+canvas.board {
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas.board:active {
+  cursor: grabbing;
+}
