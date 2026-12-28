@@ -9,7 +9,8 @@ It runs at https://christian-callau.github.io/.
 - `index.html`, `home.js`: the landing page, with a wireframe that turns into each project
 - `wireframe.js`, `wireframe.css`, `wireframe-narrow.css`: the frame and its moving lines, shared by the pages that have one
 - `length`, `time`: converters, with a shape for each unit; both use `converter.js` and `converter.css`
-- `clock`, `countdowns`, `lightsout`: a page each
+- `launch`: how long until the next rocket launch, in digits made of sticks
+- `lightsout`: the game
 - `calc`: calculators for board games: 7 Wonders (`7w`), Clans of Caledonia (`cc`), Kingdomino (`kd`), Terra Mystica (`tm`) and LicantroGIE (`ww`)
 - `code`: the password generator, built in its own repo. Never edit it here.
 

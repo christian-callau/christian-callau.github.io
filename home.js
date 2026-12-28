@@ -1,5 +1,6 @@
 // What the wireframe on the home page turns into: a shape for each project.
-import { circle, cube, cuboid, frame, hourglass, line, loop, middle, move, range, signs, turns } from './wireframe.js';
+import { circle, cube, cuboid, frame, line, loop, middle, move, range, signs, turns } from './wireframe.js';
+import { flying } from './launch/rocket.js';
 import { ruler } from './length/shapes.js';
 import { pendulum } from './time/shapes.js';
 
@@ -149,35 +150,6 @@ const mine = () => {
   return { pose: 'tumble', lines: () => lines };
 };
 
-const clock = () => {
-  const [w, h] = [0.5, 0.29];
-  const segments = [
-    [0, 2, 1, 2],
-    [1, 2, 1, 1],
-    [1, 1, 1, 0],
-    [0, 0, 1, 0],
-    [0, 1, 0, 0],
-    [0, 2, 0, 1],
-    [0, 1, 1, 1],
-  ];
-  const lit = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
-  const digit = (value, x, y) =>
-    segments.map(([a, b, c, d], i) => {
-      const segment = line([x + a * w, y + b * h, 0], [x + c * w, y + d * h, 0], 2);
-      return lit[value].includes(i) ? segment : line(middle(segment), middle(segment), 0);
-    });
-  return {
-    pose: 'face',
-    lines: () => {
-      const now = new Date();
-      const rows = [now.getHours(), now.getMinutes(), now.getSeconds()];
-      return rows.flatMap((value, row) =>
-        [floor(value / 10), value % 10].flatMap((v, i) => digit(v, i ? 0.11 : -0.11 - w, 0.45 - row * 0.74)),
-      );
-    },
-  };
-};
-
 const lights = () => {
   const n = 4;
   const size = 1.5 / n;
@@ -210,4 +182,4 @@ const lights = () => {
   };
 };
 
-frame({ life, mandelbrot, maze, snake, mine, lights, clock, hourglass, ruler, pendulum });
+frame({ life, mandelbrot, maze, snake, lights, mine, flying, ruler, pendulum });
