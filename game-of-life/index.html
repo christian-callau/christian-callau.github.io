@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Game of Life</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../wireframe.css">
+  <link rel="stylesheet" href="../wireframe-narrow.css" media="(max-width: 47rem)">
+  <link rel="stylesheet" href="../board.css">
+  <script type="module" src="life.js" blocking="render"></script>
+</head>
+
+<body>
+  <a class="back" href="../" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg></a>
+  <main class="frame">
+    <ul aria-label="Patterns">
+      <li><button type="button" data-pattern="random">Random</button></li>
+      <li><button type="button" data-pattern="gun">Glider gun</button></li>
+      <li><button type="button" data-pattern="pulsar">Pulsar</button></li>
+      <li><button type="button" data-pattern="acorn">Acorn</button></li>
+      <li><button type="button" data-pattern="diehard">Diehard</button></li>
+    </ul>
+    <canvas aria-hidden="true"></canvas>
+    <canvas class="board"></canvas>
+    <p></p>
+    <ul>
+      <li><button type="button" id="play">Pause</button></li>
+      <li><button type="button" id="step">Step</button></li>
+      <li><button type="button" id="clear">Clear</button></li>
+    </ul>
+  </main>
+</body>
+
+</html>

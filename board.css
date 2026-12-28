@@ -1,0 +1,103 @@
+/* Games: the frame is the board, with one list on each side and a line of text under it. */
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+li button {
+  width: 100%;
+  padding-block: 0;
+}
+
+li button:focus-visible {
+  outline: 1px solid;
+  outline-offset: -0.5rem;
+}
+
+li:hover > :first-child::after {
+  transform: none;
+}
+
+canvas,
+.board {
+  grid-area: 1 / 2;
+}
+
+ul:first-child {
+  grid-area: 1 / 1;
+}
+
+ul:last-child {
+  grid-area: 1 / 3;
+}
+
+.board {
+  width: var(--size);
+  height: var(--size);
+}
+
+/* The board of most games is drawn over the wireframe, once its lines have arrived. */
+canvas.board {
+  z-index: 1;
+  border-color: transparent;
+  background: none;
+  opacity: 0;
+  cursor: default;
+  transition: opacity 0.3s;
+  view-transition-name: none;
+}
+
+canvas.board.ready {
+  opacity: 1;
+}
+
+p {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  margin: 1rem 0 0;
+  transform: translateX(-50%);
+  color: #999;
+  text-align: center;
+}
+
+@media (max-width: 47rem) {
+  :root {
+    --size: min(100vw - 3rem, 55svh);
+  }
+
+  .frame {
+    row-gap: 4.5rem;
+  }
+
+  canvas,
+  .board {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: center;
+  }
+
+  ul:first-child {
+    grid-area: 2 / 1;
+  }
+
+  ul:last-child {
+    grid-area: 2 / 2;
+  }
+
+  li button {
+    width: auto;
+  }
+
+  p {
+    top: calc(var(--size) + 1rem);
+    width: 100%;
+    margin: 0;
+    font-size: 0.875rem;
+    text-wrap: balance;
+  }
+}
