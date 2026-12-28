@@ -164,4 +164,28 @@ const lights = () => {
   };
 };
 
-frame({ life, mandelbrot, maze, snake, lights, mine, flying, ruler, pendulum });
+// A wooden figure, like the ones in a box of board games.
+const meeple = () => {
+  const head = range(7)
+    .map((i) => PI / 2 - (i / 6) * 2.35)
+    .map((t) => [0.31 * cos(t), 0.56 + 0.31 * sin(t)]);
+  const right = [
+    ...head,
+    [0.42, 0.24],
+    [0.8, 0.08],
+    [0.88, -0.06],
+    [0.78, -0.17],
+    [0.4, -0.18],
+    [0.68, -0.76],
+    [0.62, -0.87],
+    [0.22, -0.87],
+    [0, -0.52],
+  ];
+  const left = right.slice(1, -1).map(([x, y]) => [-x, y]);
+  const outline = [...right, ...left.reverse()];
+  const [front, back] = [0.17, -0.17].map((z) => outline.map(([x, y]) => [x, y, z]));
+  const lines = [...loop(front), ...loop(back), ...outline.map((_, i) => line(front[i], back[i], 0.6))];
+  return { pose: 'face', sway: 0.6, lines: () => lines };
+};
+
+frame({ life, mandelbrot, maze, snake, lights, mine, flying, ruler, pendulum, meeple });

@@ -5,12 +5,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clans of Caledonia</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../calc.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="clans.js"></script>
 </head>
 
 <body>
+  <nav>
+    <a class="back" href="../../" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg></a>
+    <a href="../7w/">7 Wonders</a>
+    <a href="./" aria-current="page">Clans of Caledonia</a>
+    <a href="../kd/">Kingdomino</a>
+    <a href="../tm/">Terra Mystica</a>
+    <a href="../ww/">LicantroGIE</a>
+  </nav>
   <div class="content" oncontextmenu="return false;" ondrag="return false;">
     <input type="text" id="co-mult" value="x5" readonly>
     <input type="text" id="to-mult" value="x4" readonly>

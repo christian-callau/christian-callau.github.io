@@ -2,11 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kingdomino</title>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../calc.css">
 </head>
 <body>
-<div class="content" id="content" oncontextmenu="return false;"></div>
+  <nav>
+    <a class="back" href="../../" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg></a>
+    <a href="../7w/">7 Wonders</a>
+    <a href="../cc/">Clans of Caledonia</a>
+    <a href="./" aria-current="page">Kingdomino</a>
+    <a href="../tm/">Terra Mystica</a>
+    <a href="../ww/">LicantroGIE</a>
+  </nav>
+<div class="content" style="--wide: 1238px" id="content" oncontextmenu="return false;"></div>
 <script type="text/javascript" src="kingdomino.js"></script>
 </body>
 </html>
