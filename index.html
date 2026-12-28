@@ -3,33 +3,32 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Christian Callau</title>
   <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.1/p5.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.1/addons/p5.dom.min.js"></script>
-  <script src="sketch.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <script type="module" src="home.js"></script>
 </head>
 
 <body>
-  <div id="container">
-    <div id="lef">
-      <a href="game-of-life">GameOfLife</a>
-      <a href="unitconverters">Conversion</a>
-      <a href="mandelbrot">Mandelbrot</a>
-      <a href="maze-generator">Maze Gen</a>
-      <a href="snake">Snake</a>
-    </div>
-    <div id="box"></div>
-    <div id="rig">
-      <a href="minesweeper">Minesweeper</a>
-      <a href="countdowns">Countdowns</a>
-      <a href="clock">Full Clock</a>
-      <a href="lightsout">Lights Out</a>
-      <a href="https://github.com/christian-callau">GitHub</a>
-    </div>
-  </div>
+  <nav>
+    <ul>
+      <li><a href="game-of-life" data-shape="life"><span>Game of Life</span></a></li>
+      <li><a href="unitconverters" data-shape="arrows"><span>Conversion</span></a></li>
+      <li><a href="mandelbrot" data-shape="mandelbrot"><span>Mandelbrot</span></a></li>
+      <li><a href="maze-generator" data-shape="maze"><span>Maze Generator</span></a></li>
+      <li><a href="snake" data-shape="snake"><span>Snake</span></a></li>
+    </ul>
+    <canvas aria-hidden="true"></canvas>
+    <ul>
+      <li><a href="minesweeper" data-shape="mine"><span>Minesweeper</span></a></li>
+      <li><a href="countdowns" data-shape="hourglass"><span>Countdowns</span></a></li>
+      <li><a href="clock" data-shape="clock"><span>Full Clock</span></a></li>
+      <li><a href="lightsout" data-shape="lights"><span>Lights Out</span></a></li>
+      <li><a href="https://github.com/christian-callau" data-shape="branches"><span>GitHub</span></a></li>
+    </ul>
+  </nav>
 </body>
 
 </html>
