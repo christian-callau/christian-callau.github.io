@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Time</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../wireframe.css">
+  <link rel="stylesheet" href="../wireframe-narrow.css" media="(max-width: 64rem)">
+  <link rel="stylesheet" href="../converter.css">
+  <script type="module" blocking="render">
+    import { converter } from '../converter.js';
+    import * as shapes from './shapes.js';
+
+    converter(shapes);
+  </script>
+</head>
+
+<body>
+  <a class="back" href="../" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg></a>
+  <main class="frame">
+    <ul>
+      <li data-shape="pendulum">
+        <label><span>Seconds</span><input inputmode="decimal" autocomplete="off" data-size="1"></label>
+        <p>One swing of a 1 m pendulum</p>
+      </li>
+      <li data-shape="stopwatch">
+        <label><span>Minutes</span><input inputmode="decimal" autocomplete="off" data-size="60"></label>
+        <p>One turn of the second hand</p>
+      </li>
+      <li data-shape="hourglass">
+        <label><span>Hours</span><input inputmode="decimal" autocomplete="off" data-size="3600"></label>
+        <p>One turn of the hourglass</p>
+      </li>
+      <li data-shape="sunrise">
+        <label><span>Days</span><input inputmode="decimal" autocomplete="off" data-size="86400" value="1"></label>
+        <p>From one sunrise to the next</p>
+      </li>
+      <li data-shape="week">
+        <label><span>Weeks</span><input inputmode="decimal" autocomplete="off" data-size="604800"></label>
+        <p>Seven days, with today standing out</p>
+      </li>
+    </ul>
+    <canvas aria-hidden="true"></canvas>
+    <ul>
+      <li data-shape="moon">
+        <label><span>Months</span><input inputmode="decimal" autocomplete="off" data-size="2628000"></label>
+        <p>Almost one cycle of the Moon</p>
+      </li>
+      <li data-shape="orbit">
+        <label><span>Years</span><input inputmode="decimal" autocomplete="off" data-size="31536000"></label>
+        <p>One trip around the Sun</p>
+      </li>
+      <li data-shape="person">
+        <label><span>Human lifespans</span><input inputmode="decimal" autocomplete="off" data-size="2491344000"></label>
+        <p>79 years</p>
+      </li>
+      <li data-shape="globe">
+        <label><span>Earth ages</span><input inputmode="decimal" autocomplete="off" data-size="143173440000000000"></label>
+        <p>4.54 billion years</p>
+      </li>
+      <li data-shape="galaxy">
+        <label><span>Universe ages</span><input inputmode="decimal" autocomplete="off" data-size="435165264000000000"></label>
+        <p>13.8 billion years</p>
+      </li>
+    </ul>
+  </main>
+</body>
+
+</html>

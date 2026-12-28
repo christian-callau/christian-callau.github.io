@@ -1,0 +1,155 @@
+/* `--room` is the most a field can take, and `--long` how many characters it holds. A character is never wider than 0.62
+   of its height. */
+:root {
+  --size: max(18rem, min(30rem, 100vw - 44rem, 100svh - 7rem));
+  --row: 4rem;
+  --rows: 6;
+  --around: 9rem;
+  --room: calc(50vw - var(--size) / 2 - var(--wire) - var(--gap) - 1rem);
+}
+
+li > label:first-child {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  cursor: text;
+}
+
+ul:first-child label {
+  justify-items: end;
+}
+
+/* The wire goes from the field, which is under its name. */
+li > label:first-child::after {
+  top: calc(50% + 0.625rem);
+}
+
+label span {
+  color: #999;
+  font-size: 0.8125rem;
+}
+
+li.on span {
+  color: #fff;
+}
+
+input {
+  --long: 12;
+
+  width: calc(var(--long) * 0.62em);
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: min(1.25rem, var(--room) / (var(--long) * 0.62));
+  outline: 0;
+}
+
+input[aria-invalid='true'] {
+  text-decoration: line-through;
+}
+
+ul:first-child input {
+  text-align: right;
+}
+
+::selection {
+  background: #fff;
+  color: #000;
+}
+
+/* What the shape is, under the frame. */
+p {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin: 1rem 0 0;
+  color: #999;
+  font-size: 0.875rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+li.on p {
+  opacity: 1;
+}
+
+/* The frame on top, with the units under it. */
+@media (max-width: 64rem) {
+  :root {
+    --size: max(14rem, min(30rem, 100vw - 3rem, 100svh - var(--rows) * var(--row) - var(--around)));
+    --room: calc(50vw - 2.25rem);
+  }
+
+  .frame {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0;
+    width: calc(100vw - 3rem);
+  }
+
+  canvas {
+    margin-bottom: 3.5rem;
+  }
+
+  ul {
+    justify-items: stretch;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  ul:first-child li > label:first-child,
+  ul:last-child li > label:first-child {
+    justify-content: stretch;
+    justify-items: stretch;
+  }
+
+  ul:first-child input {
+    text-align: left;
+  }
+
+  li > label:first-child::after {
+    top: auto;
+    bottom: 0.25rem;
+  }
+
+  p {
+    top: calc(var(--size) + 1rem);
+    margin: 0;
+  }
+}
+
+/* A unit in each row, so that the longest numbers fit on a phone. */
+@media (max-width: 40rem) {
+  :root {
+    --size: min(100vw - 3rem, 40svh);
+    --room: calc(100vw - 3.25rem);
+  }
+
+  .frame {
+    grid-template-columns: 1fr;
+  }
+
+  canvas {
+    grid-area: auto;
+    order: -1;
+  }
+
+  ul {
+    grid-row: auto;
+  }
+}
+
+/* An iPhone zooms in on a field with small letters, so the one in use never has them. */
+@media (hover: none) {
+  input:focus {
+    font-size: 1.25rem;
+  }
+}

@@ -8,26 +8,27 @@
   <title>Christian Callau</title>
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="home.css">
-  <script type="module" src="home.js"></script>
+  <link rel="stylesheet" href="wireframe.css">
+  <link rel="stylesheet" href="wireframe-narrow.css" media="(max-width: 47rem)">
+  <script type="module" src="home.js" blocking="render"></script>
 </head>
 
 <body>
-  <nav>
+  <nav class="frame">
     <ul>
-      <li><a href="game-of-life" data-shape="life"><span>Game of Life</span></a></li>
-      <li><a href="unitconverters" data-shape="arrows"><span>Conversion</span></a></li>
-      <li><a href="mandelbrot" data-shape="mandelbrot"><span>Mandelbrot</span></a></li>
-      <li><a href="maze-generator" data-shape="maze"><span>Maze Generator</span></a></li>
-      <li><a href="snake" data-shape="snake"><span>Snake</span></a></li>
+      <li data-shape="life"><a href="game-of-life/"><span>Game of Life</span></a></li>
+      <li data-shape="mandelbrot"><a href="mandelbrot/"><span>Mandelbrot</span></a></li>
+      <li data-shape="maze"><a href="maze-generator/"><span>Maze Generator</span></a></li>
+      <li data-shape="snake"><a href="snake/"><span>Snake</span></a></li>
+      <li data-shape="mine"><a href="minesweeper/"><span>Minesweeper</span></a></li>
     </ul>
     <canvas aria-hidden="true"></canvas>
     <ul>
-      <li><a href="minesweeper" data-shape="mine"><span>Minesweeper</span></a></li>
-      <li><a href="countdowns" data-shape="hourglass"><span>Countdowns</span></a></li>
-      <li><a href="clock" data-shape="clock"><span>Full Clock</span></a></li>
-      <li><a href="lightsout" data-shape="lights"><span>Lights Out</span></a></li>
-      <li><a href="https://github.com/christian-callau" data-shape="branches"><span>GitHub</span></a></li>
+      <li data-shape="lights"><a href="lightsout/"><span>Lights Out</span></a></li>
+      <li data-shape="clock"><a href="clock/"><span>Full Clock</span></a></li>
+      <li data-shape="hourglass"><a href="countdowns/"><span>Countdowns</span></a></li>
+      <li data-shape="ruler"><a href="length/"><span>Length</span></a></li>
+      <li data-shape="pendulum"><a href="time/"><span>Time</span></a></li>
     </ul>
   </nav>
 </body>

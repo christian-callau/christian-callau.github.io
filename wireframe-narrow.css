@@ -1,0 +1,55 @@
+/* For when there is no room on the sides: the frame goes on top, and each wire under its link. Every page loads this from the
+   width where it needs it. */
+:root {
+  --row: 3rem;
+  --rows: 5;
+  --around: 4rem;
+  --size: max(9rem, min(100vw - 3rem, 100svh - var(--rows) * var(--row) - var(--around)));
+}
+
+body:has(.back) {
+  grid-template-rows: auto 1fr;
+}
+
+.back {
+  position: static;
+  justify-self: start;
+  margin: 0.5rem 0.75rem;
+}
+
+.frame {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 1rem;
+  width: max(var(--size), 17rem);
+}
+
+canvas {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: center;
+}
+
+ul {
+  grid-row: 2;
+  grid-auto-rows: var(--row);
+  align-content: start;
+  justify-items: start;
+}
+
+ul:first-child li > :first-child,
+ul:last-child li > :first-child {
+  justify-content: start;
+  padding: 0;
+}
+
+li > :first-child::after,
+ul:last-child li > :first-child::after {
+  inset: auto 0 0.5rem;
+  width: auto;
+  transform-origin: left;
+}
+
+ul:first-child,
+ul:last-child {
+  view-transition-name: none;
+}

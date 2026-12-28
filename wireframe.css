@@ -1,0 +1,221 @@
+/* Every page with the wireframe: a frame in the middle, and a list on each side with links or fields. */
+:root {
+  color-scheme: dark;
+  --size: min(30rem, 100vw - 27rem, 100svh - 5rem);
+  --wire: 2.5rem;
+  --gap: 0.75rem;
+}
+
+/* From one page to the next, the frame stays or grows into its new place, the shape in it turns into the next one, and the
+   lists slip behind the frame, where the next ones come from. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font:
+    500 1rem/1.2 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  outline: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible span,
+.back:focus-visible {
+  outline: 1px solid;
+  outline-offset: 0.4rem;
+}
+
+.back:focus-visible {
+  outline-offset: -0.4rem;
+}
+
+/* Back to the home page, on every other page. */
+.back {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: #999;
+}
+
+.back:hover {
+  color: #fff;
+}
+
+.back svg {
+  width: 1.75rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--size) 1fr;
+}
+
+@keyframes hide {
+  to {
+    opacity: 0;
+    transform: translateX(var(--behind));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(var(--behind));
+  }
+}
+
+::view-transition-group(frame) {
+  z-index: 1;
+}
+
+/* The next page starts with the lines where this one left them, so its frame can take over at once. */
+::view-transition-old(frame) {
+  display: none;
+}
+
+::view-transition-new(frame) {
+  animation: none;
+}
+
+::view-transition-group(left),
+::view-transition-group(right) {
+  animation: none;
+}
+
+::view-transition-old(left),
+::view-transition-new(left) {
+  --behind: 6rem;
+
+  right: 0;
+  left: auto;
+  width: auto;
+  height: 100%;
+}
+
+::view-transition-old(right),
+::view-transition-new(right) {
+  --behind: -6rem;
+
+  width: auto;
+  height: 100%;
+}
+
+::view-transition-old(left),
+::view-transition-old(right) {
+  animation: hide 0.2s ease-in both;
+}
+
+::view-transition-new(left),
+::view-transition-new(right) {
+  animation: appear 0.35s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+canvas {
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid #fff;
+  background: #000;
+  cursor: grab;
+  touch-action: pan-y;
+  view-transition-name: frame;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+/* The lists fill the height of the frame without gaps, so the shape never flickers on the way from one to the next. */
+ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul:first-child {
+  view-transition-name: left;
+}
+
+ul:last-child {
+  view-transition-name: right;
+}
+
+li > :first-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+}
+
+ul:first-child li > :first-child {
+  justify-content: end;
+  padding-right: calc(var(--wire) + var(--gap));
+}
+
+ul:last-child li > :first-child {
+  padding-left: calc(var(--wire) + var(--gap));
+}
+
+/* A wire to the frame, from what it is showing. */
+li > :first-child::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: var(--wire);
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+ul:last-child li > :first-child::after {
+  right: auto;
+  left: 0;
+  transform-origin: right;
+}
+
+li.on > :first-child::after {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li > :first-child::after {
+    transition: none;
+  }
+}

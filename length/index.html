@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Length</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../wireframe.css">
+  <link rel="stylesheet" href="../wireframe-narrow.css" media="(max-width: 64rem)">
+  <link rel="stylesheet" href="../converter.css">
+  <script type="module" blocking="render">
+    import { converter } from '../converter.js';
+    import * as shapes from './shapes.js';
+
+    converter(shapes);
+  </script>
+</head>
+
+<body>
+  <a class="back" href="../" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg></a>
+  <main class="frame">
+    <ul>
+      <li data-shape="dna">
+        <label><span>Nanometres</span><input inputmode="decimal" autocomplete="off" data-size="1e-9"></label>
+        <p>A strand of DNA is 2 nm wide</p>
+      </li>
+      <li data-shape="bacterium">
+        <label><span>Micrometres</span><input inputmode="decimal" autocomplete="off" data-size="1e-6"></label>
+        <p>An E. coli bacterium is 2 µm long</p>
+      </li>
+      <li data-shape="ant">
+        <label><span>Millimetres</span><input inputmode="decimal" autocomplete="off" data-size="1e-3"></label>
+        <p>A garden ant is about 4 mm long</p>
+      </li>
+      <li data-shape="die">
+        <label><span>Centimetres</span><input inputmode="decimal" autocomplete="off" data-size="0.01"></label>
+        <p>A die is 1.6 cm wide</p>
+      </li>
+      <li data-shape="guitar">
+        <label><span>Metres</span><input inputmode="decimal" autocomplete="off" data-size="1" value="1"></label>
+        <p>A guitar is about 1 m long</p>
+      </li>
+      <li data-shape="bridge">
+        <label><span>Kilometres</span><input inputmode="decimal" autocomplete="off" data-size="1000"></label>
+        <p>The Golden Gate Bridge spans 1.28 km</p>
+      </li>
+    </ul>
+    <canvas aria-hidden="true"></canvas>
+    <ul>
+      <li data-shape="coin">
+        <label><span>Inches</span><input inputmode="decimal" autocomplete="off" data-size="0.0254"></label>
+        <p>A US quarter is almost 1 in wide</p>
+      </li>
+      <li data-shape="ruler">
+        <label><span>Feet</span><input inputmode="decimal" autocomplete="off" data-size="0.3048"></label>
+        <p>A school ruler is 1 ft long</p>
+      </li>
+      <li data-shape="golf">
+        <label><span>Yards</span><input inputmode="decimal" autocomplete="off" data-size="0.9144"></label>
+        <p>A par 5 golf hole is about 500 yd long</p>
+      </li>
+      <li data-shape="road">
+        <label><span>Miles</span><input inputmode="decimal" autocomplete="off" data-size="1609.344"></label>
+        <p>A marathon is 26.2 mi long</p>
+      </li>
+      <li data-shape="sailboat">
+        <label><span>Nautical miles</span><input inputmode="decimal" autocomplete="off" data-size="1852"></label>
+        <p>One minute of latitude is 1 nautical mile</p>
+      </li>
+      <li data-shape="dipper">
+        <label><span>Light years</span><input inputmode="decimal" autocomplete="off" data-size="9460730472580800"></label>
+        <p>Most of the Big Dipper is 80 light years away</p>
+      </li>
+    </ul>
+  </main>
+</body>
+
+</html>
